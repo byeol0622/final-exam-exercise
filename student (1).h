@@ -4,7 +4,9 @@
 
 namespace byeol2649014
 {
-    class student {
+    class student 
+    {
+    protected:
         std::string name{};
         int id{};
         int score{};
@@ -13,16 +15,18 @@ namespace byeol2649014
         void testId(){
             if (id < 1000000 || id > 9999999)
             {   
-                std::cout << "Invalid ID\n";
-                std::exit(1);
+                throw myException{"Invalid ID\n"};
+                // std::cout << "Invalid ID\n";
+                // std::exit(1);
             }
         }
 
         void testScore(){
             if (score < 0 || score > 100)
             {
-                std::cout << "Invalid score\n";
-                std::exit(1);
+                throw myException{"Invalid score\n"};
+                // std::cout << "Invalid score\n";
+                // std::exit(1);
             }
         }
 
@@ -61,7 +65,7 @@ namespace byeol2649014
         void setScore(int s){score = s; testScore();}
         void setGrade(char g){grade = g;}
 
-        void print(std::ostream& os = std::cout) const {
+        virtual void print(std::ostream& os = std::cout) const {
             os << name << "(" << id << "):" 
             os.width(3); os.fill('0');
             os << score << "(" << grade << ")\n";
@@ -88,6 +92,8 @@ namespace byeol2649014
         friend bool operator==(const student& s1, const student& s2) { return s1.id == s2.id;}
         friend int operator+(const student& s1, const student& s2) { return s1.score + s2.score;}
         
+        virtual ~student(){};   
+
     };
 
 }

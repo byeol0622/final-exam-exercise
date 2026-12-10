@@ -82,5 +82,106 @@ int main()
     fin.close();
     fout.close();
 
+    return 0;
+}
 
+namespace byeol2649014
+{
+    void parsingStudentUniversity(std::iostream& io)
+    {
+        io.clear();
+        io.seekg(0, std::ios::beg);
+
+        studentUniversity s;
+        
+        std::streambuf* ob{std::cout.rdbuf()};
+        std::cout.rdbuf(nullptr);
+        io >> s;
+        std::cout.rdbuf(ob);
+
+        io.clear();
+        io.seekp(0, std::ios::end);
+
+        io << s;
+    }
+}
+
+int main()
+{
+    using namespace byeol2649014;
+    studentUniversity s1;
+    s1.setName("Kim");
+    s1.setId(1234567);
+    s1.setScore(100);
+    s1.setGrade('A');
+    s1.setMajor("Engineering");
+    s1.print();
+
+    studentUniversity s2{"Lee", 2345678, 90, "Communication"};
+    std::cout << s2;
+
+    std::stringstream ss;
+    std::string s{"Park\n9876543 80 Computer\n"};
+    
+    ss << s;
+    parsingStudentUniversity(ss);
+    std::cout << ss.str();
+    
+    std::fstream fs{"studentUniversityio.txt"};
+    if(!fs)
+    {
+        std::cout << "input file fail\n";
+        std::exit(1);
+    }
+    parsingStudentUniversity(fs);
+
+    return 0;
+}
+
+int main()
+{
+    using namespace byeol2649014;
+    try{
+    studentUniversity su{"lee", 1234567, 100, "Engineering"}; su.print();
+    student s{su}; s.print(); //stduent::print()
+    std::cout << std::endl;
+
+    studentUniversity* suPtr{&su}; suPtr->print();
+    student* sPtr{suPtr}; sPtr->print(); //studentUniversity::print()
+    std::cout << std::endl;
+
+    student* dsPtr{new studentUniversity{"park", 2345678, 99, "Programming"}}; 
+    dsPtr->print();
+    std::cout << std::endl;
+
+    std::unique_ptr<student> up{std::make_unique<studentUniversity>("kim", 3456789, 98, "Korean")};
+    up->print();
+    std::cout << std::endl;
+
+    std::vector<student> v1;
+    v1.push_back(su);
+    v1.push_back(s);
+    for(const auto& vi : v1) vi.print();
+    std::cout << std::endl;
+
+    std::vector<student*> v2;
+    v2.push_back(sPtr);
+    v2.push_back(suPtr);
+    v2.push_back(dsPtr);
+    for(const auto& vi : v2) vi->print();
+    std::cout << std::endl;
+    
+    std::vector<std::unique_ptr<student>> v3;
+    v3.push_back(std::make_unique<student>("choi", 9876543, 97));
+    v3.push_back(std::move(up));
+    for(const auto& vi : v3) vi->print();
+
+    delete dsPtr;
+    }
+    catch(const myException& e)
+    {
+        std::cerr << e.getMassage();
+    }
+
+    return 0;
 }
