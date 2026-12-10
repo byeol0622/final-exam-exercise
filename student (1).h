@@ -41,24 +41,18 @@ namespace byeol2649014
             testId(); testScore(); calGrade();
         }
 
-        void input(){
+        void input(std::istream& is = std::cin){
             std::cout << "Enter name: "; 
-            std::getline(std::cin >> std::ws, name);
+            std::getline(is >> std::ws, name);
             std::cout << "Enter id: ";   
-            std::cin >> id; testId();
+            is >> id; testId();
             std::cout << "Enter score: ";
-            std::cin >> score; testScore();
+            is >> score; testScore();
             calGrade();
         }
 
         friend std::istream& operator>>(std::istream& is, student& s){
-            std::cout << "Enter name: "; 
-            std::getline(is >> std::ws, s.name);
-            std::cout << "Enter id: ";	 
-            is >> s.id; s.testId();
-            std::cout << "Enter score: ";
-            is >> s.score; s.testScore();
-            s.calGrade();
+            s.input(is);
             return is;
         }
 
@@ -67,12 +61,14 @@ namespace byeol2649014
         void setScore(int s){score = s; testScore();}
         void setGrade(char g){grade = g;}
 
-        void print() const {
-            std::cout << name << "(" << id << "):" << score << "(" << grade << ")\n";
+        void print(std::ostream& os = std::cout) const {
+            os << name << "(" << id << "):" 
+            os.width(3); os.fill('0');
+            os << score << "(" << grade << ")\n";
         }
 
         friend std::ostream& operator<<(std::ostream& os, const student& s) {
-            os << s.name << "(" << s.id << "):" << s.score << "(" << s.grade << ")\n";
+            s.print(os);
             return os;
         }
 
